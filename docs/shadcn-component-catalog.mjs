@@ -1,3 +1,4 @@
+import { dataTableExample } from "./data-table-example.mjs";
 import { datePickerExample } from "./date-picker-example.mjs";
 import { calendarExample } from "./calendar-example.mjs";
 import { typographyExample } from "./typography-example.mjs";
@@ -494,6 +495,31 @@ export const shadcnComponents = {
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/context-menu"
+  },
+  "shadcn/data-table": {
+    name: "shadcn/data-table",
+    summary: "Compose a named semantic table with client-side column sorting, one filter and pagination.",
+    importPath: "@tverderesi/tessellate/data-table",
+    cssPath: "@tverderesi/tessellate/styles/data-table.css",
+    props: [
+      { name: "label", type: "string", default: null },
+      { name: "rows", type: "T[]", default: null },
+      { name: "columns", type: "ColumnDef<T, TValue>[]", default: null },
+      { name: "getRowId", type: "(row: T) => string", default: null },
+      { name: "filter", type: "{ columnId: string; label: string; placeholder?: string }", default: null },
+      { name: "onFilterChange", type: "(value: string) => void", default: null },
+      { name: "initialPageSize", type: "number", default: 5 },
+      { name: "emptyText", type: "string", default: "No results." },
+    ],
+    example: dataTableExample,
+    accessibility: "Native table and buttons; label the table and filter, give sortable columns text headings, and leave buttons and links out of the sortable heading content.",
+    styles: {
+      shadcn: "Use the compact bordered payments layout with ghost sort buttons and outline pagination.",
+      daisyui: "Use DaisyUI base surfaces, padded cells and field radius.",
+      custom: "Override scoped --ds-data-table-* tokens without replacing table semantics.",
+    },
+    styleRule: "Import button.css and data-table.css. The app owns rows, column formatting and locale; TanStack owns local view state.",
+    upstream: "https://ui.shadcn.com/docs/components/radix/data-table",
   },
   "shadcn/date-picker": {
     name: "shadcn/date-picker",
