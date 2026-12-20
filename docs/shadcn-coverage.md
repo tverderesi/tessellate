@@ -47,3 +47,10 @@ The [pinned Base Nova recipe](https://github.com/shadcn-ui/ui/blob/b19754fa65a9b
 is the reference for the outline trigger and start-aligned calendar. The optional
 labelled Clear action and form example are Tessellate additions. See the
 [Date Picker contract](./date-picker.md) for date-only form handling.
+
+Data Table composes Tessellate Table, Input and Button around TanStack Table
+8.21.3. The official Radix payments demonstration is the reference for sorting,
+filtering and paging. This recipe covers those local operations; its example
+does not implement the full demo's column menu, checkbox selection or row-action
+menu. Remote queries and domain actions stay in the app. See the
+[Data Table contract](./data-table.md).

@@ -191,9 +191,11 @@
     {
       "name": "data-table",
       "kind": "recipe",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/data-table"
+      "upstream": "https://ui.shadcn.com/docs/components/radix/data-table",
+      "importPath": "@tverderesi/tessellate/data-table",
+      "storybookId": "components-data-table--default"
     },
     {
       "name": "date-picker",
