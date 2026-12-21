@@ -160,8 +160,12 @@ export const ActionCallback: Story = {
     const input = canvas.getByRole('combobox', { name: 'Find an action' });
     const calls = mocked(args.onProfile).mock.calls.length;
     await userEvent.type(input, args.profileKeyword);
-    await expect(await canvas.findByRole('option', { name: /^Profile/ })).toBeVisible();
-    await expect(canvas.queryByRole('option', { name: 'Calendar' })).not.toBeInTheDocument();
+    // Profile is visible even before cmdk applies the search. Wait for
+    // both sides of the filter in a single observation before selecting.
+    await waitFor(async () => {
+      await expect(canvas.getByRole('option', { name: /^Profile/ })).toBeVisible();
+      await expect(canvas.queryByRole('option', { name: 'Calendar' })).not.toBeInTheDocument();
+    });
     await userEvent.keyboard('{Enter}');
     await expect(await canvas.findByText('1 profile actions')).toBeVisible();
     await expect(args.onProfile).toHaveBeenCalledTimes(calls + 1);
