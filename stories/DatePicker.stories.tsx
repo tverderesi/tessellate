@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState, type FormEvent } from 'react';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { DatePicker, type DatePickerProps } from '../src/shadcn/date-picker';
 import { datePickerArgs } from '../docs/date-picker-example.mjs';
 import { ShadcnPreview } from './ShadcnPreview';
@@ -70,8 +70,8 @@ export const Default: Story = {
     const panel = await body.findByRole('dialog', { name: args.label });
     await expect(within(panel).getByRole('grid', { name: 'December 2026' })).toBeVisible();
     await userEvent.keyboard('{Escape}');
-    await expect(panel).not.toBeInTheDocument();
-    await expect(trigger).toHaveFocus();
+    await waitFor(() => expect(panel).not.toBeInTheDocument());
+    await waitFor(() => expect(trigger).toHaveFocus());
   },
 };
 
@@ -104,6 +104,7 @@ export const SavedCivilDate: Story = {
     await userEvent.click(within(panel).getByRole('button', { name: new RegExp('December ' + choice) }));
     await expect(args.onValueChange).toHaveBeenLastCalledWith('2026-12-' + choice);
     await expect(field).toHaveValue('2026-12-' + choice);
+    await waitFor(() => expect(picker).toHaveFocus());
     await userEvent.click(host.getByRole('button', { name: 'Reload saved date' }));
     canvasElement.dataset.civilDateReady = '';
   },

@@ -63,11 +63,30 @@ test('Command replay uses edited empty text in the built manager', { timeout: 60
 test('Command replay finds Profile by the edited keyword', { timeout: 60_000 }, () =>
   withStory('action-callback', presentations[0], async (frame, page, id) => {
     await page.getByRole('tab', { name: /^Controls/ }).click();
-    await page.getByRole('tabpanel').locator('#control-profileKeyword').selectOption({ label: 'preferences' });
+    const keywordControl = page.getByRole('tabpanel').locator('#control-profileKeyword');
     const input = frame.getByRole('combobox', { name: 'Find an action' });
+    const profile = frame.getByRole('option', { name: /^Profile/ });
+    const calendar = frame.getByRole('option', { name: 'Calendar' });
     await input.fill('preferences');
-    await frame.getByRole('option', { name: /^Profile/ }).waitFor();
-    assert.equal(await frame.getByRole('option', { name: 'Calendar' }).count(), 0);
+    await frame.getByText('No actions found.', { exact: true }).waitFor();
+    assert.equal(await profile.count(), 0, 'The new keyword must not match before editing Controls.');
+    await input.clear();
+
+    // The toolbar update crosses the Storybook channel. The preview keys this
+    // example on its keyword; don't type into the outgoing instance.
+    const previousInput = await input.elementHandle();
+    try {
+      await keywordControl.selectOption({ label: 'preferences' });
+      await frame.waitForFunction((element) => !element.isConnected, previousInput, { timeout: 5_000 });
+    } finally {
+      await previousInput.dispose();
+    }
+    await input.fill('preferences');
+    await calendar.waitFor({ state: 'detached', timeout: 5_000 });
+    await profile.waitFor();
+    assert.equal(await input.inputValue(), 'preferences');
+    assert.equal(await calendar.count(), 0);
+    assert.equal(await frame.getByRole('option').count(), 1, 'Only Profile matches the edited keyword.');
     await input.clear();
     await rerunStory(page, id);
     await checkAccessibility(frame, menu);

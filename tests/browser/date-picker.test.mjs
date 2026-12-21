@@ -14,6 +14,11 @@ const surface = '[data-storybook-preview-surface]';
 const panelSelector = '.ds-date-picker-popover';
 const civilReady = '[data-civil-date-ready]';
 
+async function waitForFocus(frame, control) {
+  // Radix FocusScope restores focus after removing the portaled content.
+  await control.and(frame.locator(':focus')).waitFor({ state: 'attached', timeout: 5_000 });
+}
+
 for (const recipe of recipes) {
   for (const variant of variants) {
     test([...recipe, 'date picker', variant].join(' / '), { timeout: 60_000 }, () =>
@@ -42,7 +47,7 @@ for (const recipe of recipes) {
         await page.keyboard.press('Enter');
         await popup.waitFor({ state: 'detached' });
         const newTrigger = frame.getByRole('button', { name: saved ? /Due date December 20/ : /Date December 16/ });
-        assert.ok(await newTrigger.evaluate((node) => document.activeElement === node));
+        await waitForFocus(frame, newTrigger);
       }),
     );
   }
@@ -59,6 +64,7 @@ for (const timezoneId of ['America/Sao_Paulo', 'Pacific/Auckland']) {
         await current.getByRole('button', { name: new RegExp('Due date December ' + day) }).click();
         const selected = current.getByRole('button', { name: new RegExp('December ' + day + 'th') });
         assert.equal(await selected.evaluate((node) => node.closest('td').getAttribute('aria-selected')), 'true');
+        await waitForFocus(current, selected);
       };
       await open(19);
       await current.getByRole('button', { name: /December 20th/ }).click();
@@ -68,8 +74,11 @@ for (const timezoneId of ['America/Sao_Paulo', 'Pacific/Auckland']) {
       await reload();
       await open(20);
       await page.keyboard.press('Escape');
+      await current.getByRole('dialog', { name: 'Due date' }).waitFor({ state: 'detached' });
+      await waitForFocus(current, current.getByRole('button', { name: /Due date December 20/ }));
+      assert.equal(await current.locator('input[name="due"]').inputValue(), '2026-12-20');
       await current.getByRole('button', { name: 'Clear due date' }).click();
-      assert.ok(await current.getByRole('button', { name: 'Due date Pick a date' }).evaluate((node) => document.activeElement === node));
+      await waitForFocus(current, current.getByRole('button', { name: 'Due date Pick a date' }));
       await current.getByRole('button', { name: 'Save date' }).click();
       assert.equal(await result().textContent(), 'Not set');
       assert.equal(await current.locator('input[name="due"]').inputValue(), '');
