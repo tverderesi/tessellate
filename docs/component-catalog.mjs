@@ -1,3 +1,4 @@
+import { diagramExample } from './diagram-canvas-example.mjs';
 import { shadcnComponents } from "./shadcn-component-catalog.mjs";
 
 const shared = {
@@ -11,6 +12,25 @@ const shared = {
 
 export const components = {
   ...shadcnComponents,
+  'diagram-canvas': {
+    name: 'diagram-canvas',
+    summary: 'Arrange and connect nodes on a pannable, zoomable canvas; compose custom nodes and edges when needed.',
+    importPath: '@tverderesi/tessellate/diagram-canvas',
+    cssPath: '@tverderesi/tessellate/styles/diagram-canvas.css',
+    props: [
+      { name: 'label', type: 'string', default: null },
+      { name: 'nodes', type: 'DiagramNode[]', default: null },
+      { name: 'edges', type: 'DiagramEdge[]', default: null },
+      { name: 'onNodesChange', type: '(changes: DiagramNodeChange[]) => void', default: null },
+      { name: 'onConnect', type: '(connection: DiagramConnection) => void', default: null },
+      { name: 'readOnly', type: 'boolean', default: false },
+      { name: 'nodeTypes / edgeTypes', type: 'optional React Flow registries', default: null },
+    ],
+    example: diagramExample,
+    accessibility: 'Use distinct node labels. Nodes can be selected and moved with React Flow keyboard bindings. Provide an equivalent form or other non-drag action to create connections.',
+    ...shared,
+    upstream: 'https://reactflow.dev/ui/components/base-node',
+  },
   button: {
     name: 'button',
     summary: 'One native or slotted Button with shadcn variants, app-owned themes, and optional bare rendering.',

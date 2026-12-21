@@ -527,7 +527,12 @@
       "types": "./dist/shadcn/typography.d.ts",
       "import": "./dist/shadcn/typography.js"
     },
-    "./styles/dropdown-menu.css": "./styles/dropdown-menu.css"
+    "./styles/dropdown-menu.css": "./styles/dropdown-menu.css",
+    "./diagram-canvas": {
+      "types": "./dist/DiagramCanvas.d.ts",
+      "import": "./dist/DiagramCanvas.js"
+    },
+    "./styles/diagram-canvas.css": "./styles/diagram-canvas.css"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -574,6 +579,7 @@
     "@radix-ui/react-toggle-group": "1.1.11",
     "@radix-ui/react-tooltip": "^1.2.9",
     "@tanstack/react-table": "8.21.3",
+    "@xyflow/react": "12.10.0",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "cmdk": "1.1.1",

@@ -1,0 +1,35 @@
+@import "@xyflow/react/dist/style.css" layer(tessellate-xyflow);
+@import "./button.css";
+@layer tessellate-diagram {
+  .ds-diagram {
+    --canvas-ink: var(--ds-diagram-ink, CanvasText);
+    --canvas-surface: var(--ds-diagram-surface, Canvas);
+    --canvas-card: var(--ds-diagram-card, Canvas);
+    --canvas-border: var(--ds-diagram-border, GrayText);
+    --canvas-focus: var(--ds-diagram-focus, Highlight);
+    --canvas-radius: var(--ds-diagram-radius, .5rem);
+    position: relative; isolation: isolate; overflow: hidden; width: 100%;
+    background: var(--canvas-surface); color: var(--canvas-ink);
+    border: 1px solid var(--canvas-border); border-radius: var(--canvas-radius);
+  }
+  .ds-diagram .react-flow {
+    --xy-edge-stroke: var(--canvas-focus);
+    --xy-background-pattern-dots-color: var(--canvas-border);
+    --xy-handle-background-color: var(--canvas-focus);
+    --xy-attribution-background-color: var(--canvas-surface);
+  }
+  .ds-diagram .react-flow__attribution a { color: var(--canvas-ink); text-decoration: underline; }
+  .ds-diagram-card {
+    display: grid; gap: .25rem; min-width: 8rem; max-width: 15rem; padding: .65rem .85rem;
+    color: var(--canvas-ink); background: var(--canvas-card); border: 1px solid var(--canvas-border);
+    border-radius: var(--canvas-radius); overflow-wrap: anywhere; user-select: none; font-size: .875rem;
+  }
+  .ds-diagram-title { font-weight: 600; }
+  .ds-diagram-description { font-size: .8125rem; }
+  .ds-diagram .react-flow__node:is(.selected, :focus-visible) .ds-diagram-card {
+    outline: 2px solid var(--canvas-focus); outline-offset: 2px;
+  }
+  .ds-diagram-controls { display: flex; gap: .125rem; padding: .2rem; background: var(--canvas-card);
+    border: 1px solid var(--canvas-border); border-radius: var(--canvas-radius); }
+  .ds-diagram-empty { position: absolute; inset: 45% 0 auto; width: max-content; max-width: 90%; padding: .375rem .6rem; background: var(--canvas-surface); color: var(--canvas-ink); border-radius: var(--canvas-radius); text-align: center; margin: 0 auto; pointer-events: none; }
+}

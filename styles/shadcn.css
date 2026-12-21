@@ -57,3 +57,12 @@
   --ds-combobox-action-radius: calc(var(--radius, .625rem) - 3px);
   --ds-combobox-action-foreground: var(--muted-foreground, CanvasText);
 }
+
+:root {
+  --ds-diagram-ink: var(--card-foreground, CanvasText);
+  --ds-diagram-surface: var(--background, Canvas);
+  --ds-diagram-card: var(--card, Canvas);
+  --ds-diagram-border: var(--border, GrayText);
+  --ds-diagram-focus: var(--ring, Highlight);
+  --ds-diagram-radius: var(--radius, .5rem);
+}

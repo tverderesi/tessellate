@@ -134,3 +134,12 @@
   --ds-typography-code-bg: var(--color-base-200, Canvas);
   --ds-typography-radius: var(--radius-box, .5rem);
 }
+
+:root {
+  --ds-diagram-ink: var(--color-base-content, CanvasText);
+  --ds-diagram-surface: var(--color-base-200, Canvas);
+  --ds-diagram-card: var(--color-base-100, Canvas);
+  --ds-diagram-border: var(--color-base-300, GrayText);
+  --ds-diagram-focus: var(--color-base-content, Highlight);
+  --ds-diagram-radius: var(--radius-box, .75rem);
+}

@@ -9,7 +9,7 @@ import { componentGuidance } from '../docs/component-guidance.mjs';
 
 test('every canonical component has a specific do and don’t; no planned entries leak', () => {
   assert.deepEqual(Object.keys(componentGuidance).sort(), Object.keys(components).sort());
-  const canonical = Object.keys(components).filter((name) => name.startsWith('shadcn/') || ['stepper', 'keyboard-grid'].includes(name));
+  const canonical = Object.keys(components).filter((name) => name.startsWith('shadcn/') || ['diagram-canvas', 'stepper', 'keyboard-grid'].includes(name));
   assert.deepEqual(Object.keys(componentDocumentation), canonical);
   assert.equal(componentDocumentation['shadcn/field'].patterns, undefined);
   assert.deepEqual(componentDocumentation['shadcn/tooltip'].patterns.map(({ name }) => name), ['tooltip', 'tooltip-sdk']);
