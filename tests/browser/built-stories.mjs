@@ -152,7 +152,7 @@ async function assertPlayPassed(page, id, label) {
   assert.equal(status.played, true, 'The play function did not run for ' + id + '.');
 }
 
-export async function checkAccessibility(frame, selector) {
+export async function checkAccessibility(frame, selector, reviewIncomplete) {
   assert.equal(await frame.locator(selector).count(), 1, 'Expected one element for axe: ' + selector);
   if (!await frame.evaluate(() => Boolean(window.axe))) await frame.addScriptTag({ path: axePath });
   const result = await frame.evaluate(async (selector) => {
@@ -171,7 +171,8 @@ export async function checkAccessibility(frame, selector) {
   }, selector);
   assert.ok(result.passes > 0, 'No applicable axe rules were run.');
   assert.deepEqual(result.violations, [], 'Axe violations in ' + selector);
-  assert.deepEqual(result.incomplete, [], 'Axe found issues that require review');
+  if (reviewIncomplete) await reviewIncomplete(result.incomplete);
+  else assert.deepEqual(result.incomplete, [], 'Axe found issues that require review');
 }
 
 export async function rerunStory(page, id) {
