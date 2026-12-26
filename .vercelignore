@@ -1,0 +1,9 @@
+# Never upload secrets or local files to Vercel
+.env
+.env.*
+!.env.example
+.vercel
+node_modules
+.git
+*.log
+.DS_Store
