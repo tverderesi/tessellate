@@ -34,7 +34,7 @@ export function builtStories(componentId, variants) {
       assert.equal(index.entries[id]?.type, 'story', 'Missing built story: ' + id);
     }
 
-    browser = await chromium.launch();
+    browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
   });
 
   after(async () => {

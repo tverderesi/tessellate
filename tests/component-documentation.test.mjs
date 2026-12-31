@@ -9,7 +9,7 @@ import { componentGuidance } from '../docs/component-guidance.mjs';
 
 test('every canonical component has a specific do and don’t; no planned entries leak', () => {
   assert.deepEqual(Object.keys(componentGuidance).sort(), Object.keys(components).sort());
-  const canonical = Object.keys(components).filter((name) => name.startsWith('shadcn/') || ['diagram-canvas', 'stepper', 'keyboard-grid'].includes(name));
+  const canonical = Object.keys(components).filter((name) => name.startsWith('shadcn/') || ['markdown-content', 'diagram-canvas', 'stepper', 'keyboard-grid'].includes(name));
   assert.deepEqual(Object.keys(componentDocumentation), canonical);
   assert.equal(componentDocumentation['shadcn/field'].patterns, undefined);
   assert.deepEqual(componentDocumentation['shadcn/tooltip'].patterns.map(({ name }) => name), ['tooltip', 'tooltip-sdk']);
@@ -58,6 +58,7 @@ test('visible component labels, routes and anchors are neutral without changing 
   assert.equal(componentAnchorId('stepper'), 'api-stepper');
   assert.equal(usesShadcnPreview('Components/Field'), true);
   assert.equal(usesShadcnPreview('Components/Stepper'), false);
+  assert.equal(usesShadcnPreview('Components/Markdown Content'), true);
   assert.equal(new Set(Object.keys(componentDocumentation).map(componentAnchorId)).size, Object.keys(componentDocumentation).length);
   const coverage = JSON.parse(readFileSync(new URL('../docs/shadcn-coverage.json', import.meta.url)));
   const storyFiles = readdirSync(new URL('../stories/', import.meta.url))

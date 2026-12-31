@@ -1,0 +1,15 @@
+@import "./typography.css";
+@layer components {
+  .ds-markdown-content { min-inline-size: 0; max-inline-size: 100%; }
+  .ds-markdown-content .typeset-scroll { max-inline-size: 100%; }
+  .ds-markdown-content :where(pre, .typeset-scroll):focus-visible {
+    outline: 2px solid var(--ds-typography-focus, var(--color-ring, var(--ring, currentColor)));
+    outline-offset: 2px;
+    border-radius: .25rem;
+  }
+  .ds-markdown-content .ds-markdown-image-placeholder {
+    color: var(--typeset-muted);
+    font-style: italic;
+  }
+  .ds-markdown-content img { max-inline-size: 100%; block-size: auto; }
+}

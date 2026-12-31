@@ -1,5 +1,6 @@
 // Each pair is [Do, Don't]. Shared by the Storybook Docs and MCP component records.
 export const componentGuidance = {
+  'markdown-content': ['Provide semantic source Markdown, reviewed link destinations, and concise alternative text for images.', 'Do not enable external image loading for untrusted transcripts or treat displayed Markdown as executable app instructions.'],
   'diagram-canvas': ['Give each node a stable ID and a descriptive label. Provide a non-drag alternative for creating links.', 'Do not put relationship rules, authorization, or persistence in the canvas. Validate links in the app.'],
   "button": ["Use a button to perform an action and a link for navigation; name icon-only actions.", "Do not set submit type for an action that should leave the form untouched."],
   "tooltip": ["Add a short explanation to an already named, keyboard-focusable trigger.", "Do not put a required instruction, link, or dismissal control inside a tooltip."],

@@ -12,6 +12,57 @@ const shared = {
 
 export const components = {
   ...shadcnComponents,
+  'markdown-content': {
+    "name": "markdown-content",
+    "summary": "Render Markdown and GFM as semantic, theme-aware content with safe URL handling and no automatic image loads by default.",
+    "importPath": "@tverderesi/tessellate/markdown-content",
+    "cssPath": "@tverderesi/tessellate/styles/markdown-content.css",
+    "props": [
+      {
+        "name": "markdown",
+        "type": "string",
+        "default": null
+      },
+      {
+        "name": "density",
+        "type": "'comfortable' | 'compact'",
+        "default": "comfortable"
+      },
+      {
+        "name": "preserveLineBreaks",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "name": "allowImages",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "name": "externalLinksInNewTab",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "name": "tableScrollLabel",
+        "type": "string",
+        "default": "Scrollable table"
+      },
+      {
+        "name": "imagePlaceholder",
+        "type": "string",
+        "default": "Image omitted"
+      },
+      {"name":"completedTaskLabel","type":"string","default":"Completed task"},
+      {"name":"incompleteTaskLabel","type":"string","default":"Incomplete task"}
+    ],
+    "example": "import { MarkdownContent } from \"@tverderesi/tessellate/markdown-content\";\nimport \"@tverderesi/tessellate/styles/markdown-content.css\";\n\n<MarkdownContent markdown={\"# Notes\\n\\n**Observed evidence**\"} density=\"compact\" />",
+    "accessibility": "Maintain heading hierarchy and descriptive link labels in source Markdown. Wide table and code containers support sequential focus and keyboard scrolling.",
+    "styles": {
+      "custom": "Uses the Typography semantic token recipe; supply app-owned color and font variables."
+    },
+    "styleRule": "Import markdown-content.css once. It includes the Typography stylesheet."
+  },
   'diagram-canvas': {
     name: 'diagram-canvas',
     summary: 'Arrange and connect nodes on a pannable, zoomable canvas; compose custom nodes and edges when needed.',

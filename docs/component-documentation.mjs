@@ -42,7 +42,7 @@ export function componentAnchorId(name) {
 }
 
 export function usesShadcnPreview(title) {
-  return docsForStory(title).some(({ name }) => name.startsWith('shadcn/'));
+  return docsForStory(title).some(({ name }) => name.startsWith('shadcn/') || name === 'markdown-content');
 }
 
 export function docsForStory(title) {
