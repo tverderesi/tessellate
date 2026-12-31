@@ -1,0 +1,22 @@
+Create a single landscape editorial illustration for a software interface.
+
+CONCEPT: [Describe the concept in one sentence.]
+SCENE: [Who is doing what, with which meaningful objects, in what setting?]
+MOOD: [Warm, playful, curious, triumphant, contemplative, etc.]
+PALETTE: [Supply the app's primary, secondary, accent, surface and ink colors as hex values. If unspecified, use the reference palette: coral #FF695E, golden yellow #FFBB24, indigo #353DAD, deep teal #104B4D, lilac #C78BDD, cream #F9E6C8 and near-black ink #151919.]
+
+ART DIRECTION
+- Rich, saturated editorial comic illustration with a vintage illustrated-book / Mediterranean poster sensibility and a touch of Art Deco ornament. Warm, witty, human and expressive, not generic corporate Memphis.
+- Confident, clean dark outlines of varied weight; anatomically plausible, stylized human figures with expressive faces, natural gesture and convincing clothes. Keep skin tones natural and vary character appearances when appropriate.
+- Large, deliberate blocks of color, mostly flat fills with restrained cel shading and subtle printed-paper texture. Strong silhouettes, a clear visual hierarchy and meaningful foreground/background layers.
+- Tell the concept through one instantly readable visual metaphor. Use a few rich, story-relevant details: flowering plants, decorative ceramics, books, patterned textiles, architectural arches, stars and sunbursts where they support the scene. Use ornament to frame the action rather than obscure it.
+- Let the supplied app palette guide the main fields and repeated motifs, balancing warm and cool tones, cream highlights and high-contrast ink. Do not blindly recolor skin or require all accents to be literal UI colors.
+- Match the attached reference images' line quality, saturation, composition and visual density. Invent a new scene rather than tracing a reference or repeating its characters.
+- Draw objects and action correctly: physically plausible perspective, hands and tools, device hinges and screens facing the right direction, readable diagrams oriented toward the person using them, coherent furniture and architecture.
+- Full-bleed 3:2 landscape composition, 1536 x 1024 or larger; keep key subjects inside a safe central area and make the scene readable at card size. No border or surrounding page mockup.
+
+AVOID
+Corporate Memphis, faceless bean people, oversized noodle limbs, generic stock-vector poses, washed-out pastels, glossy 3D, photographic rendering, excessive gradient effects, visual clutter that hides the focal metaphor, malformed anatomy/objects, watermarks, logos, lettering or generated UI text.
+
+OUTPUT
+One standalone, finished illustration. Use authentic, non-identifying fictional characters and no real personal data. Supply the art as PNG or WebP; keep the reference palette and prompt with the asset. UI titles and meaningful text are added separately by the app.
