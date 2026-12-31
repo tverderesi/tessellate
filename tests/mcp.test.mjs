@@ -53,6 +53,7 @@ test('official MCP client initializes over HTTP and reads only known component d
     const admitted = JSON.parse(readFileSync(new URL('../docs/shadcn-coverage.json', import.meta.url))).items.filter(({ status }) => status === 'available');
     const expectedPaths = {
       ...Object.fromEntries(admitted.map(({ name, importPath }) => ['shadcn/' + name, importPath.slice('@tverderesi/tessellate/'.length)])),
+      'markdown-content': 'markdown-content',
       'diagram-canvas': 'diagram-canvas',
       'keyboard-grid': 'keyboard-grid',
       stepper: 'stepper',

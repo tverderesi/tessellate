@@ -1,0 +1,46 @@
+.illustration-guide {
+  box-sizing: border-box;
+  max-inline-size: 105rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 3rem);
+  display: grid;
+  gap: 1.5rem;
+  color: inherit;
+}
+.illustration-guide header { max-inline-size: 70ch; }
+.illustration-guide h1 { margin-block: 0 .65rem; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 750; line-height: 1.08; }
+.illustration-guide h2 { margin: 0; font-size: 1.35rem; font-weight: 650; }
+.illustration-guide p { margin-block: .4rem; line-height: 1.6; }
+.illustration-kicker { text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; font-weight: 650; }
+.illustration-guide .illustration-prompt,
+.illustration-guide aside {
+  padding: 1.25rem;
+  border: 1px solid var(--border, currentColor);
+  border-radius: var(--ds-button-radius, .75rem);
+}
+.illustration-prompt-heading { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; align-items: center; }
+.illustration-guide label { display: block; margin-block: .85rem .3rem; font-weight: 600; }
+.illustration-guide textarea {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--border, currentColor);
+  border-radius: var(--ds-button-radius, .5rem);
+  padding: .85rem;
+  resize: vertical;
+  font: .9rem/1.6 ui-monospace, monospace;
+}
+.illustration-guide summary { cursor: pointer; font-weight: 600; padding-block: .4rem; }
+.illustration-guide [role=status]:empty { margin: 0; }
+.illustration-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr));
+  gap: 1.25rem;
+}
+.illustration-grid figure { margin: 0; min-inline-size: 0; }
+.illustration-grid a { display: block; border-radius: .6rem; }
+.illustration-grid a:focus-visible, .illustration-guide textarea:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.illustration-grid img { width: 100%; height: auto; display: block; border-radius: .6rem; }
+.illustration-grid figcaption { padding-block: .6rem; font-weight: 600; }

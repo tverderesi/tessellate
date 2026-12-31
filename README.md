@@ -53,6 +53,10 @@ See the [component design guide](docs/component-design.md) for the boundaries, t
 setup, and the [migration map](docs/component-migration.md) for app-specific
 decisions.
 
+For chat, notes and model responses, [MarkdownContent](docs/markdown-content.md) formats Markdown with the existing Typography recipe and blocks untrusted HTML and automatic image loading by default.
+
+For original editorial artwork, see the [illustration art direction](docs/illustrations/README.md), visual references and reusable [generation prompt](docs/illustrations/generation-prompt.txt). Artwork remains app-owned.
+
 ## Explore the system
 
 - [Storybook](https://tessellate-ds.vercel.app/storybook/) lets you switch
