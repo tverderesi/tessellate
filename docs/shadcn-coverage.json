@@ -536,9 +536,11 @@
     {
       "name": "toast",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/toast"
+      "upstream": "https://ui.shadcn.com/docs/components/toast",
+      "importPath": "@tverderesi/tessellate/toast",
+      "storybookId": "components-toast--default"
     },
     {
       "name": "toggle",

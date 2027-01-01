@@ -1,3 +1,4 @@
+import { toastExample } from "./toast-example.mjs";
 import { dataTableExample } from "./data-table-example.mjs";
 import { datePickerExample } from "./date-picker-example.mjs";
 import { calendarExample } from "./calendar-example.mjs";
@@ -1348,6 +1349,28 @@ export const shadcnComponents = {
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/textarea"
+  },
+  "shadcn/toast": {
+    name: "shadcn/toast",
+    summary: "Stack accessible notifications using Base UI's provider and manager.",
+    importPath: "@tverderesi/tessellate/toast",
+    cssPath: "@tverderesi/tessellate/styles/toast.css",
+    props: [
+      { name: "ToastProvider.timeout", type: "number", default: 5000 },
+      { name: "ToastProvider.limit", type: "number", default: 3 },
+      { name: "Toaster.label", type: "string", default: null },
+      { name: "Toaster.closeLabel", type: "string", default: null },
+      { name: "useToastManager.add", type: "Base UI toast options", default: null },
+    ],
+    example: toastExample,
+    accessibility: "Supply a meaningful title, translate the viewport and dismiss labels, and reserve high priority for urgent information. F6 moves focus to notifications.",
+    styles: {
+      shadcn: "Compact bordered popover surface with shadow and status icons.",
+      daisyui: "Alert-style semantic tint over a base surface, with theme depth.",
+      custom: "Override --ds-toast-* variables without changing the queue or keyboard behavior.",
+    },
+    styleRule: "Import button.css and toast.css. Base UI owns queue, focus and dismiss behavior; the app owns message content and action outcomes.",
+    upstream: "https://ui.shadcn.com/docs/components/toast",
   },
   "shadcn/toggle": {
     "name": "shadcn/toggle",

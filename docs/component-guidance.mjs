@@ -78,6 +78,7 @@ export const componentGuidance = {
   "shadcn/table": ["Use meaningful column headers and preserve row/column relationships on narrow screens.", "Do not apply grid semantics unless implementing grid keyboard interaction."],
   "shadcn/tabs": ["Keep a stable association between each tab and its panel.", "Do not select a different tab on focus if loading its panel would cause a noticeable delay."],
   "shadcn/textarea": ["Keep multiline input resizable when layout supports it.", "Do not auto-submit on Enter when users need to insert newlines."],
+  "shadcn/toast": ["Offer clear feedback and label actionable notifications.", "Do not use an expiring toast as the only path to resolve a critical error."],
   "shadcn/toggle": ["Label the control and use pressed state for an on/off toolbar action.", "Do not use a toggle for an action with no persistent state."],
   "shadcn/toggle-group": ["Choose single or multiple selection intentionally and label every option.", "Do not use visual coloring as the only indication of which choices are pressed."],
   "shadcn/tooltip": ["Give the trigger a useful accessible name without depending on the tooltip.", "Do not put links or other interactive content inside the tooltip."],

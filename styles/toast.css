@@ -1,0 +1,61 @@
+@layer tessellate-toast {
+  .ds-toast-viewport {
+    position: fixed;
+    z-index: 60;
+    inset-inline-end: 1rem;
+    inset-block-end: 1rem;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: .5rem;
+    width: min(24rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    outline: none;
+    pointer-events: none;
+  }
+  .ds-toast-viewport:focus-visible .ds-toast:first-child {
+    outline: 2px solid var(--ds-toast-focus, var(--ring, currentColor));
+    outline-offset: -3px;
+  }
+  .ds-toast {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    padding: .75rem;
+    color: var(--ds-toast-ink, var(--popover-foreground, var(--foreground, CanvasText)));
+    background: var(--ds-toast-background, var(--popover, var(--background, Canvas)));
+    border: 1px solid var(--ds-toast-border, var(--border, #dadada));
+    border-radius: var(--ds-toast-radius, .5rem);
+    box-shadow: var(--ds-toast-shadow, 0 4px 12px rgb(0 0 0 / .12));
+    pointer-events: auto;
+    touch-action: none;
+    transition: opacity .15s ease, transform .15s ease;
+    transform: translate(var(--toast-swipe-movement-x, 0px), var(--toast-swipe-movement-y, 0px));
+  }
+  .ds-toast[data-swiping] { transition: none; }
+  .ds-toast[data-starting-style], .ds-toast[data-ending-style] { opacity: 0; }
+  .ds-toast[data-limited] { display: none; }
+  .ds-toast:focus-visible { outline: 2px solid var(--ds-toast-focus, var(--ring, currentColor)); outline-offset: -3px; }
+  .ds-toast-content { display: flex; align-items: center; gap: .5rem; }
+  .ds-toast-icon { flex: none; }
+  .ds-toast-copy { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .ds-toast-title { margin: 0; font-size: .875rem; font-weight: 600; line-height: 1.25; }
+  .ds-toast-description { margin: .25rem 0 0; font-size: .8125rem; line-height: 1.4; }
+  .ds-toast[data-type="loading"] .ds-toast-icon { animation: ds-toast-spin 1s linear infinite; }
+  @keyframes ds-toast-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-toast { transition: none; }
+    .ds-toast[data-type="loading"] .ds-toast-icon { animation: none; }
+  }
+  :where([data-theme], :root:has([data-recipe="daisyui"])) .ds-toast {
+    --ds-toast-background: var(--color-base-100);
+    --ds-toast-ink: var(--color-base-content);
+    --ds-toast-border: var(--color-base-300);
+    --ds-toast-radius: var(--radius-box, .5rem);
+    --ds-toast-focus: var(--color-base-content);
+    --ds-toast-shadow: 0 3px 8px rgb(0 0 0 / calc(.15 * var(--depth, 1)));
+  }
+  :where([data-theme], :root:has([data-recipe="daisyui"])) .ds-toast[data-type="success"] { --ds-toast-background: color-mix(in oklab, var(--color-success) 16%, var(--color-base-100)); --ds-toast-border: var(--color-success); }
+  :where([data-theme], :root:has([data-recipe="daisyui"])) .ds-toast[data-type="info"] { --ds-toast-background: color-mix(in oklab, var(--color-info) 16%, var(--color-base-100)); --ds-toast-border: var(--color-info); }
+  :where([data-theme], :root:has([data-recipe="daisyui"])) .ds-toast[data-type="warning"] { --ds-toast-background: color-mix(in oklab, var(--color-warning) 16%, var(--color-base-100)); --ds-toast-border: var(--color-warning); }
+  :where([data-theme], :root:has([data-recipe="daisyui"])) .ds-toast[data-type="error"] { --ds-toast-background: color-mix(in oklab, var(--color-error) 16%, var(--color-base-100)); --ds-toast-border: var(--color-error); }
+}

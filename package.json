@@ -1,6 +1,6 @@
 {
   "name": "@tverderesi/tessellate",
-  "version": "0.22.0",
+  "version": "0.23.0",
   "description": "Composable React components with independent theme recipes.",
   "type": "module",
   "sideEffects": [
@@ -511,6 +511,10 @@
       "types": "./dist/shadcn/textarea.d.ts",
       "import": "./dist/shadcn/textarea.js"
     },
+    "./shadcn/toast": {
+      "types": "./dist/shadcn/toast.d.ts",
+      "import": "./dist/shadcn/toast.js"
+    },
     "./shadcn/toggle": {
       "types": "./dist/shadcn/toggle.d.ts",
       "import": "./dist/shadcn/toggle.js"
@@ -537,6 +541,11 @@
       "types": "./dist/MarkdownContent.d.ts",
       "import": "./dist/MarkdownContent.js"
     },
+    "./toast": {
+      "types": "./dist/shadcn/toast.d.ts",
+      "import": "./dist/shadcn/toast.js"
+    },
+    "./styles/toast.css": "./styles/toast.css",
     "./styles/markdown-content.css": "./styles/markdown-content.css"
   },
   "scripts": {

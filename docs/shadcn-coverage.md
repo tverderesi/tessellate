@@ -54,3 +54,9 @@ filtering and paging. This recipe covers those local operations; its example
 does not implement the full demo's column menu, checkbox selection or row-action
 menu. Remote queries and domain actions stay in the app. See the
 [Data Table contract](./data-table.md).
+
+Toast composes Base UI's notification provider, manager and primitives with the
+shared Button. The stack is intentionally readable without collapsing. Its
+status types, optional action, keyboard dismissal and theme presentation are
+demonstrated in Storybook. See the [Toast contract](./toast.md). Promise timing,
+swipe and the complete limit behavior are not yet verified by Tessellate.
