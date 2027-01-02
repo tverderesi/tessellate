@@ -1,6 +1,6 @@
 {
   "name": "@tverderesi/tessellate",
-  "version": "0.24.0",
+  "version": "0.25.0",
   "description": "Composable React components with independent theme recipes.",
   "type": "module",
   "sideEffects": [
@@ -351,6 +351,10 @@
       "types": "./dist/shadcn/checkbox.d.ts",
       "import": "./dist/shadcn/checkbox.js"
     },
+    "./shadcn/code-block": {
+      "types": "./dist/shadcn/code-block.d.ts",
+      "import": "./dist/shadcn/code-block.js"
+    },
     "./shadcn/collapsible": {
       "types": "./dist/shadcn/collapsible.d.ts",
       "import": "./dist/shadcn/collapsible.js"
@@ -555,7 +559,16 @@
       "types": "./dist/shadcn/chart.d.ts",
       "import": "./dist/shadcn/chart.js"
     },
-    "./styles/chart.css": "./styles/chart.css"
+    "./styles/chart.css": "./styles/chart.css",
+    "./code-block": {
+      "types": "./dist/shadcn/code-block.d.ts",
+      "import": "./dist/shadcn/code-block.js"
+    },
+    "./code-block/highlight": {
+      "types": "./dist/shadcn/code-block-highlight.d.ts",
+      "import": "./dist/shadcn/code-block-highlight.js"
+    },
+    "./styles/code-block.css": "./styles/code-block.css"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -615,6 +628,7 @@
     "recharts": "3.11.3",
     "remark-breaks": "4.0.0",
     "remark-gfm": "4.0.1",
+    "shiki": "3.23.0",
     "tailwind-merge": "3.5.0",
     "tw-animate-css": "1.4.0",
     "vaul": "1.1.2"

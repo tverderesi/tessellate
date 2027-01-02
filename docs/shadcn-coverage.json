@@ -150,9 +150,12 @@
     {
       "name": "code-block",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/code-block"
+      "upstream": "https://ui.shadcn.com/docs/components/code-block",
+      "importPath": "@tverderesi/tessellate/code-block",
+      "storybookId": "components-code-block--default",
+      "sourceCommit": "9e3d25c63d68a5ea920675164d574a1a7b495029"
     },
     {
       "name": "collapsible",

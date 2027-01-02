@@ -1,3 +1,4 @@
+import { codeBlockExample } from "./code-block-example.mjs";
 import { chartExample } from "./chart-example.mjs";
 import { toastExample } from "./toast-example.mjs";
 import { dataTableExample } from "./data-table-example.mjs";
@@ -362,6 +363,31 @@ export const shadcnComponents = {
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/checkbox"
+  },
+  "shadcn/code-block": {
+    name: "shadcn/code-block",
+    summary: "Focusable code and terminal output with exact copy, optional wrapping and line states.",
+    importPath: "@tverderesi/tessellate/code-block",
+    cssPath: "@tverderesi/tessellate/styles/code-block.css",
+    props: [
+      { name: "CodeSnippet.code", type: "string", default: null },
+      { name: "CodeSnippet.title", type: "ReactNode", default: null },
+      { name: "CodeBlockContent.lineNumbers", type: "boolean", default: false },
+      { name: "CodeBlockContent.startLine", type: "number", default: 1 },
+      { name: "CodeSnippet.wrap", type: "boolean", default: false },
+      { name: "CodeSnippet.onWrapChange", type: "(wrap: boolean) => void", default: null },
+      { name: "CodeBlockLine.variant", type: "default | highlighted | added | removed", default: "default" },
+      { name: "CodeBlockCopyButton.onCopySuccess", type: "(value: string) => void", default: null },
+    ],
+    example: codeBlockExample,
+    accessibility: "Keep the code region keyboard focusable, supply translated action labels, announce copy outcome and use accessible diff annotations rather than color alone.",
+    styles: {
+      shadcn: "Rhea-inspired muted rounded code surface, header and compact actions.",
+      daisyui: "Base surface, box radius and semantic foreground; preserve layout and keyboard behavior.",
+      custom: "Override --ds-code-* variables without replacing semantics.",
+    },
+    styleRule: "Import code-block.css; optional separate code-block/highlight entry lazy-loads local Shiki language assets. Apps own source, wrap selection, copy/download side effects and theme values.",
+    upstream: "https://ui.shadcn.com/docs/components/code-block",
   },
   "shadcn/collapsible": {
     "name": "shadcn/collapsible",
