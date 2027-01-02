@@ -587,9 +587,12 @@
     {
       "name": "trace",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/trace"
+      "upstream": "https://ui.shadcn.com/docs/components/trace",
+      "importPath": "@tverderesi/tessellate/trace",
+      "storybookId": "components-trace--default",
+      "notes": "Pinned MIT Base Nova compound with existing Radix Collapsible; caller-supplied visible event records."
     },
     {
       "name": "typography",
