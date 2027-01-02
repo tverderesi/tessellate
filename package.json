@@ -1,6 +1,6 @@
 {
   "name": "@tverderesi/tessellate",
-  "version": "0.25.0",
+  "version": "0.26.0",
   "description": "Composable React components with independent theme recipes.",
   "type": "module",
   "sideEffects": [
@@ -568,7 +568,12 @@
       "types": "./dist/shadcn/code-block-highlight.d.ts",
       "import": "./dist/shadcn/code-block-highlight.js"
     },
-    "./styles/code-block.css": "./styles/code-block.css"
+    "./styles/code-block.css": "./styles/code-block.css",
+    "./virtualized-scroll-area": {
+      "types": "./dist/shadcn/virtualized-scroll-area.d.ts",
+      "import": "./dist/shadcn/virtualized-scroll-area.js"
+    },
+    "./styles/virtualized-scroll-area.css": "./styles/virtualized-scroll-area.css"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -615,6 +620,7 @@
     "@radix-ui/react-toggle-group": "1.1.11",
     "@radix-ui/react-tooltip": "^1.2.9",
     "@tanstack/react-table": "8.21.3",
+    "@tanstack/react-virtual": "3.15.7",
     "@xyflow/react": "12.10.0",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",

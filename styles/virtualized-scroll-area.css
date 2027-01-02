@@ -1,0 +1,21 @@
+@layer tessellate-virtual-scroll {
+  .ds-virtual-scroll { position: relative; min-width: 0; width: 100%; overflow: hidden; }
+  .ds-virtual-scroll-viewport { width: 100%; height: 100%; }
+  .ds-virtual-scroll-viewport:focus-visible {
+    outline: 2px solid var(--ring, var(--color-base-content, currentColor));
+    outline-offset: -2px;
+  }
+  .ds-virtual-scroll-list { position: relative; width: 100%; min-width: 0; }
+  .ds-virtual-scroll-list[data-virtual="true"] .ds-virtual-scroll-item {
+    position: absolute; inset-inline-start: 0; inset-block-start: 0; width: 100%;
+  }
+  .ds-virtual-scroll-item { box-sizing: border-box; min-width: 0; }
+  .ds-virtual-scroll-empty { padding: .75rem; color: var(--muted-foreground, currentColor); }
+  .ds-virtual-scroll [data-slot="scroll-area-scrollbar"] {
+    display: flex; touch-action: none; user-select: none; padding: 1px;
+  }
+  .ds-virtual-scroll [data-slot="scroll-area-scrollbar"][data-orientation="vertical"] { width: 10px; }
+  .ds-virtual-scroll [data-slot="scroll-area-thumb"] {
+    width: 100%; flex: 1; border-radius: 9999px; background: var(--border, var(--color-base-300, #b5b5b5));
+  }
+}
