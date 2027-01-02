@@ -359,9 +359,12 @@
     {
       "name": "message-scroller",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/message-scroller"
+      "upstream": "https://ui.shadcn.com/docs/components/message-scroller",
+      "importPath": "@tverderesi/tessellate/message-scroller",
+      "storybookId": "components-message-scroller--default",
+      "sourceCommit": "9e3d25c63d68a5ea920675164d574a1a7b495029"
     },
     {
       "name": "native-select",

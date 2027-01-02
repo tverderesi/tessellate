@@ -1,3 +1,4 @@
+import { messageScrollerExample } from "./message-scroller-example.mjs";
 import { codeBlockExample } from "./code-block-example.mjs";
 import { chartExample } from "./chart-example.mjs";
 import { toastExample } from "./toast-example.mjs";
@@ -965,6 +966,29 @@ export const shadcnComponents = {
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/message"
+  },
+  "shadcn/message-scroller": {
+    name: "shadcn/message-scroller",
+    summary: "Reader-controlled chat scrolling with stable message anchors, preserved history, and live-edge following.",
+    importPath: "@tverderesi/tessellate/message-scroller",
+    cssPath: "@tverderesi/tessellate/styles/message-scroller.css",
+    props: [
+      {name: "MessageScrollerProvider.autoScroll", type: "boolean", default: false},
+      {name: "MessageScrollerProvider.defaultScrollPosition", type: "start | end | last-anchor", default: "end"},
+      {name: "MessageScrollerViewport.preserveScrollOnPrepend", type: "boolean", default: true},
+      {name: "MessageScrollerItem.messageId", type: "string", default: null},
+      {name: "MessageScrollerItem.scrollAnchor", type: "boolean", default: false},
+      {name: "MessageTranscript.messages", type: "readonly T[]", default: null},
+      {name: "MessageTranscript.getMessageId", type: "(message: T) => string", default: null},
+      {name: "MessageTranscript.renderMessage", type: "(message: T) => ReactNode", default: null},
+      {name: "MessageTranscript.isAnchor", type: "(message: T) => boolean", default: null},
+      {name: "MessageTranscript.busy", type: "boolean", default: false},
+    ],
+    example: messageScrollerExample,
+    accessibility: "Label the scroll region, keep stable IDs and reading order, and mark streaming content busy. Native log and inert inactive scroll controls come from the official primitive.",
+    styles: {shadcn: "Base Rhea-inspired flex transcript with native scroll and centered jump control.", daisyui: "Semantic Button and Bubble tokens remain in control.", custom: "Set transcript spacing through --ds-message-scroller-padding and --ds-message-scroller-gap."},
+    styleRule: "Import message-scroller.css and constrain the height; keep data transport, persistence and message presentation app-owned.",
+    upstream: "https://ui.shadcn.com/docs/components/message-scroller",
   },
   "shadcn/native-select": {
     "name": "shadcn/native-select",

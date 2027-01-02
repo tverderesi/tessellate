@@ -1,6 +1,6 @@
 {
   "name": "@tverderesi/tessellate",
-  "version": "0.27.0",
+  "version": "0.28.0",
   "description": "Composable React components with independent theme recipes.",
   "type": "module",
   "sideEffects": [
@@ -231,6 +231,10 @@
       "types": "./dist/shadcn/message.d.ts",
       "import": "./dist/shadcn/message.js"
     },
+    "./message-scroller": {
+      "types": "./dist/shadcn/message-scroller.d.ts",
+      "import": "./dist/shadcn/message-scroller.js"
+    },
     "./native-select": {
       "types": "./dist/shadcn/native-select.d.ts",
       "import": "./dist/shadcn/native-select.js"
@@ -443,6 +447,10 @@
       "types": "./dist/shadcn/message.d.ts",
       "import": "./dist/shadcn/message.js"
     },
+    "./shadcn/message-scroller": {
+      "types": "./dist/shadcn/message-scroller.d.ts",
+      "import": "./dist/shadcn/message-scroller.js"
+    },
     "./shadcn/native-select": {
       "types": "./dist/shadcn/native-select.d.ts",
       "import": "./dist/shadcn/native-select.js"
@@ -578,7 +586,8 @@
       "types": "./dist/shadcn/virtualized-table.d.ts",
       "import": "./dist/shadcn/virtualized-table.js"
     },
-    "./styles/virtualized-table.css": "./styles/virtualized-table.css"
+    "./styles/virtualized-table.css": "./styles/virtualized-table.css",
+    "./styles/message-scroller.css": "./styles/message-scroller.css"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -624,6 +633,7 @@
     "@radix-ui/react-toggle": "1.1.10",
     "@radix-ui/react-toggle-group": "1.1.11",
     "@radix-ui/react-tooltip": "^1.2.9",
+    "@shadcn/react": "0.3.1",
     "@tanstack/react-table": "8.21.3",
     "@tanstack/react-virtual": "3.15.7",
     "@xyflow/react": "12.10.0",

@@ -61,6 +61,7 @@ export const componentGuidance = {
   "shadcn/label": ["Associate each label with a real form control and prefer visible text.", "Do not use it to label a decorative icon or arbitrary layout block."],
   "shadcn/marker": ["Pair the marker with text that explains its status or category.", "Do not encode the meaning only in the marker color."],
   "shadcn/menubar": ["Use for persistent desktop-style application menus with keyboard access.", "Do not replace ordinary site navigation with a menubar."],
+  "shadcn/message-scroller": ["Keep stable message IDs, follow output only while the reader wants it, and preserve reading position on history insertion.", "Do not force-scroll readers while they inspect older messages or announce every streamed token."],
   "shadcn/message": ["Keep the text and sender context understandable in reading order.", "Do not give message text an alert role just because it is new."],
   "shadcn/native-select": ["Use native selection when mobile picker behavior and form compatibility are desirable.", "Do not embed interactive content inside option labels."],
   "shadcn/navigation-menu": ["Use real links and indicate the current destination where applicable.", "Do not use command callbacks in place of links for normal page navigation."],
