@@ -1,3 +1,4 @@
+import { virtualTableExample } from './virtualized-table-example.mjs';
 import { virtualScrollExample } from './virtualized-scroll-area-example.mjs';
 import { diagramExample } from './diagram-canvas-example.mjs';
 import { shadcnComponents } from "./shadcn-component-catalog.mjs";
@@ -13,6 +14,30 @@ const shared = {
 
 export const components = {
   ...shadcnComponents,
+  'virtualized-table': {
+    name: 'virtualized-table',
+    summary: 'Native table with measured virtual rows, sticky headers and stable column widths.',
+    importPath: '@tverderesi/tessellate/virtualized-table',
+    cssPath: '@tverderesi/tessellate/styles/virtualized-table.css',
+    props: [
+      {name: 'rows', type: 'readonly T[]', default: null},
+      {name: 'columns', type: 'readonly VirtualizedTableColumn<T>[]', default: null},
+      {name: 'getRowKey', type: '(row: T, index: number) => string | number', default: null},
+      {name: 'label', type: 'string', default: null},
+      {name: 'height', type: 'number | string', default: 320},
+      {name: 'minWidth', type: 'number | string', default: null},
+      {name: 'estimateSize', type: 'number | ((row: T, index: number) => number)', default: 44},
+      {name: 'overscan', type: 'number', default: 5},
+      {name: 'virtualize', type: 'boolean', default: true},
+      {name: 'stickyHeader', type: 'boolean', default: true},
+      {name: 'ref', type: 'VirtualizedTableHandle', default: null},
+    ],
+    example: virtualTableExample,
+    accessibility: 'Native row and column headers and logical row indices; hidden spacing rows. Offer render-all or a paginated view for assistive technology and browser Find. Not an ARIA grid.',
+    styles: { shadcn: 'Uses native table primitives and semantic tokens.', daisyui: 'Uses the active recipe.', custom: 'The app can own cell layout and widths.' },
+    styleRule: 'Import virtualized-table.css. Prefer stable column widths and a constrained scroll region.',
+    upstream: 'https://tanstack.com/virtual/latest/docs/framework/react/react-virtual',
+  },
   'virtualized-scroll-area': {
     name: 'virtualized-scroll-area',
     summary: 'Data-driven, measured virtual list on the Radix ScrollArea viewport.',
