@@ -1,3 +1,4 @@
+import { questionnaireExample } from "./questionnaire-example.mjs";
 import { messageScrollerExample } from "./message-scroller-example.mjs";
 import { codeBlockExample } from "./code-block-example.mjs";
 import { chartExample } from "./chart-example.mjs";
@@ -1109,6 +1110,27 @@ export const shadcnComponents = {
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/progress"
+  },
+  "shadcn/questionnaire": {
+    name: "shadcn/questionnaire",
+    summary: "Native multi-step questionnaire with single or multiple choices, freeform answers, optional skip, and progress.",
+    importPath: "@tverderesi/tessellate/questionnaire",
+    cssPath: "@tverderesi/tessellate/styles/questionnaire.css",
+    props: [
+      {name: "Questionnaire.items", type: "readonly QuestionnaireItemDefinition[]", default: null},
+      {name: "Questionnaire.item / defaultItem", type: "string", default: null},
+      {name: "Questionnaire.onItemChange", type: "(item: string) => void", default: null},
+      {name: "Questionnaire.shortcuts", type: "letters | numbers", default: null},
+      {name: "Questionnaire.onSubmit", type: "FormEventHandler<HTMLFormElement>", default: null},
+      {name: "QuestionnaireItem.required / multiple", type: "boolean", default: false},
+      {name: "QuestionnaireSurvey.questions", type: "readonly QuestionnaireQuestion[]", default: null},
+      {name: "QuestionnaireSurvey.labels", type: "Localized navigation and empty labels", default: null},
+    ],
+    example: questionnaireExample,
+    accessibility: "Use a question legend, meaningful labels and descriptions, native answer and navigation controls, visible focus and errors. Optional skip cannot substitute for a required answer.",
+    styles: {shadcn: "Base Nova-inspired compact choice cards, visible native controls and bottom navigation.", daisyui: "Active base surface, content and box radius tokens.", custom: "Override local --ds-questionnaire-* variables; no theme reset."},
+    styleRule: "Import questionnaire.css; application owns transport, persistence, cancellation and branching.",
+    upstream: "https://ui.shadcn.com/docs/components/questionnaire",
   },
   "shadcn/radio-group": {
     "name": "shadcn/radio-group",

@@ -414,9 +414,12 @@
     {
       "name": "questionnaire",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/questionnaire"
+      "upstream": "https://ui.shadcn.com/docs/components/questionnaire",
+      "importPath": "@tverderesi/tessellate/questionnaire",
+      "storybookId": "components-questionnaire--default",
+      "sourceCommit": "9e3d25c63d68a5ea920675164d574a1a7b495029"
     },
     {
       "name": "radio-group",
