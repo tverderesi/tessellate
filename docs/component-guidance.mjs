@@ -68,6 +68,7 @@ export const componentGuidance = {
   "shadcn/pagination": ["Label the navigation and identify the current page programmatically.", "Do not make an ellipsis act like an unexplained page button."],
   "shadcn/popover": ["Use for compact, nonmodal content tied to a clearly named anchor.", "Do not substitute it for a modal that requires a response."],
   "shadcn/progress": ["Provide a meaningful accessible name and an accurate value when known.", "Do not use progress for a static score or rating."],
+  "shadcn/questionnaire": ["Keep question names stable, label choices and inputs, and distinguish skipped optional answers from required validation.", "Do not submit a required unanswered step, hide errors, or treat form navigation as application persistence."],
   "shadcn/radio-group": ["Use for one choice from a short set and provide a group label.", "Do not use radios when more than one option can remain selected."],
   "shadcn/resizable": ["Set practical panel bounds and test both pointer and keyboard resizing.", "Do not rely on an invisible drag affordance as the only way to adjust the layout."],
   "virtualized-scroll-area": ["Use stable identifiers and a constrained viewport; offer nonvirtual navigation when necessary.", "Do not assume unmounted list items are reachable through browser Find or assistive technology."],
