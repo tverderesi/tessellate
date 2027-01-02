@@ -78,6 +78,7 @@ export const componentGuidance = {
   "shadcn/slider": ["Label the setting and expose meaningful limits and current units.", "Do not require drag where exact values matter; offer a numeric input or steps."],
   "shadcn/spinner": ["Give standalone spinners a readable loading description.", "Do not loop indefinitely without communicating failure or a way to recover."],
   "shadcn/switch": ["Choose when changing a setting takes effect immediately and label the setting itself.", "Do not use a switch to launch an action or navigate."],
+  "virtualized-table": ["Use stable row IDs, meaningful column headers, constrained viewport and nonvirtual alternatives when needed.", "Do not assume offscreen records exist in the DOM or use grid semantics without full keyboard behavior."],
   "shadcn/table": ["Use meaningful column headers and preserve row/column relationships on narrow screens.", "Do not apply grid semantics unless implementing grid keyboard interaction."],
   "shadcn/tabs": ["Keep a stable association between each tab and its panel.", "Do not select a different tab on focus if loading its panel would cause a noticeable delay."],
   "shadcn/textarea": ["Keep multiline input resizable when layout supports it.", "Do not auto-submit on Enter when users need to insert newlines."],

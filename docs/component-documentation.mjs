@@ -14,6 +14,7 @@ const patternsByComponent = {
   'shadcn/command': [['command-palette', 'Shortcut-driven palette']],
   'shadcn/dropdown-menu': [['dropdown-menu', 'List-driven actions']],
   'shadcn/pagination': [['pagination', 'Controlled page changes']],
+  'shadcn/table': [['virtualized-table', 'Virtualized rows']],
   'shadcn/scroll-area': [['virtualized-scroll-area', 'Virtualized list']],
   'shadcn/resizable': [['pane-resize-handle', 'Keyboard and pointer resize handle']],
   'shadcn/select': [['popup-select', 'Compatibility: existing popup select']],
