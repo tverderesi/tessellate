@@ -131,9 +131,12 @@
     {
       "name": "chart",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/chart"
+      "upstream": "https://ui.shadcn.com/docs/components/chart",
+      "importPath": "@tverderesi/tessellate/chart",
+      "storybookId": "components-chart--default",
+      "sourceCommit": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5"
     },
     {
       "name": "checkbox",

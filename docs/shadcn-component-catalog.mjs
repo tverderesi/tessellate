@@ -1,3 +1,4 @@
+import { chartExample } from "./chart-example.mjs";
 import { toastExample } from "./toast-example.mjs";
 import { dataTableExample } from "./data-table-example.mjs";
 import { datePickerExample } from "./date-picker-example.mjs";
@@ -314,6 +315,28 @@ export const shadcnComponents = {
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/carousel"
+  },
+  "shadcn/chart": {
+    name: "shadcn/chart",
+    summary: "Responsive charts with reusable color, tooltip, and legend composition.",
+    importPath: "@tverderesi/tessellate/chart",
+    cssPath: "@tverderesi/tessellate/styles/chart.css",
+    props: [
+      { name: "ChartContainer.config", type: "ChartConfig", default: null },
+      { name: "ChartContainer.initialDimension", type: "{ width: number; height: number }", default: "{ width: 320, height: 200 }" },
+      { name: "ChartTooltipContent.indicator", type: "dot | line | dashed", default: "dot" },
+      { name: "ChartTooltipContent.hideLabel", type: "boolean", default: false },
+      { name: "ChartLegendContent.hideIcon", type: "boolean", default: false },
+    ],
+    example: chartExample,
+    accessibility: "Enable Recharts accessibilityLayer, provide a descriptive title and equivalent text or data table. Do not encode meaning using color alone.",
+    styles: {
+      shadcn: "Scoped semantic chart and popover tokens with an app-owned series palette.",
+      daisyui: "Base content, muted grid, and theme box radius; map series to active semantic palette.",
+      custom: "App-owned series colors and --ds-chart-* variables.",
+    },
+    styleRule: "Import chart.css and the upstream utility bridge; the app owns chart type, data, formatter, and palette. Recharts owns keyboard navigation and layout.",
+    upstream: "https://ui.shadcn.com/docs/components/chart",
   },
   "shadcn/checkbox": {
     "name": "shadcn/checkbox",

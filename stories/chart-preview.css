@@ -1,0 +1,38 @@
+.ds-chart-example {
+  --chart-1: var(--primary);
+  --chart-2: var(--foreground);
+  width: min(100%, 640px);
+}
+[data-recipe="shadcn"] .ds-chart-example {
+  --chart-1: #2563eb;
+  --chart-2: #1e40af;
+}
+[data-recipe="daisyui"] .ds-chart-example {
+  --chart-1: var(--color-primary);
+  --chart-2: var(--color-secondary);
+}
+[data-recipe="custom"] .ds-chart-example {
+  --chart-1: #4d7c54;
+  --chart-2: #214b2b;
+}
+.ds-chart-series {
+  color: var(--foreground);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: 1rem 1.25rem;
+  background: transparent;
+  border: 0;
+  border-inline-start: 1px solid var(--border);
+  text-align: start;
+  cursor: pointer;
+}
+.ds-chart-series[aria-pressed="true"] { background: var(--muted); }
+.ds-chart-series:focus-visible, .ds-chart-data summary:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.ds-chart-series span { font-size: .75rem; }
+.ds-chart-series strong { font-size: 1.5rem; }
+.ds-chart-data { font-size: .75rem; margin-block-start: .5rem; padding-inline: .5rem; }
+.ds-chart-data summary { cursor: pointer; }
+.ds-chart-data table { width: 100%; margin-block: .5rem; border-collapse: collapse; }
+.ds-chart-data :is(th, td) { padding: .25rem; border-bottom: 1px solid var(--border); text-align: start; }

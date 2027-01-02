@@ -60,3 +60,7 @@ shared Button. The stack is intentionally readable without collapsing. Its
 status types, optional action, keyboard dismissal and theme presentation are
 demonstrated in Storybook. See the [Toast contract](./toast.md). Promise timing,
 swipe and the complete limit behavior are not yet verified by Tessellate.
+
+Chart composes Recharts 3 with scoped series configuration, tooltips and
+legends. The interactive bar example follows the pinned shadcn demo. See the
+[Chart contract](./chart.md); apps own data and chart selection.

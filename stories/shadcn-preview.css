@@ -64,3 +64,5 @@
   --ring: #214b2b;
   --radius: 1rem;
 }
+
+@source "./Chart.stories.tsx";

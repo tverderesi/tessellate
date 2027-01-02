@@ -1,6 +1,6 @@
 {
   "name": "@tverderesi/tessellate",
-  "version": "0.23.0",
+  "version": "0.24.0",
   "description": "Composable React components with independent theme recipes.",
   "type": "module",
   "sideEffects": [
@@ -343,6 +343,10 @@
       "types": "./dist/shadcn/carousel.d.ts",
       "import": "./dist/shadcn/carousel.js"
     },
+    "./shadcn/chart": {
+      "types": "./dist/shadcn/chart.d.ts",
+      "import": "./dist/shadcn/chart.js"
+    },
     "./shadcn/checkbox": {
       "types": "./dist/shadcn/checkbox.d.ts",
       "import": "./dist/shadcn/checkbox.js"
@@ -546,7 +550,12 @@
       "import": "./dist/shadcn/toast.js"
     },
     "./styles/toast.css": "./styles/toast.css",
-    "./styles/markdown-content.css": "./styles/markdown-content.css"
+    "./styles/markdown-content.css": "./styles/markdown-content.css",
+    "./chart": {
+      "types": "./dist/shadcn/chart.d.ts",
+      "import": "./dist/shadcn/chart.js"
+    },
+    "./styles/chart.css": "./styles/chart.css"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -603,6 +612,7 @@
     "react-day-picker": "9.14.0",
     "react-markdown": "10.1.0",
     "react-resizable-panels": "4.27.3",
+    "recharts": "3.11.3",
     "remark-breaks": "4.0.0",
     "remark-gfm": "4.0.1",
     "tailwind-merge": "3.5.0",

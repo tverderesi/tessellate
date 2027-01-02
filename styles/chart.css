@@ -1,0 +1,36 @@
+@layer tessellate-chart {
+  .ds-chart {
+    --ds-chart-ink: var(--foreground, CanvasText);
+    --ds-chart-grid: var(--border, #d5d5d5);
+    --ds-chart-muted: var(--muted-foreground, var(--ds-chart-ink));
+    --ds-chart-tooltip-bg: var(--background, Canvas);
+    --ds-chart-tooltip-border: var(--border, #d5d5d5);
+    --ds-chart-tooltip-radius: .5rem;
+    --ds-chart-tooltip-shadow: 0 8px 20px rgb(0 0 0 / .12);
+    color: var(--ds-chart-ink);
+    min-width: 0;
+  }
+  .ds-chart .recharts-cartesian-axis-tick text,
+  .ds-chart .recharts-cartesian-axis-tick-value[fill="#666"] { fill: var(--ds-chart-muted) !important; }
+  .ds-chart .recharts-cartesian-grid line { stroke: var(--ds-chart-grid); }
+  .ds-chart .recharts-surface:focus-visible {
+    outline: 2px solid var(--ring, currentColor);
+    outline-offset: -2px;
+  }
+  .ds-chart-tooltip {
+    background: var(--ds-chart-tooltip-bg, var(--background, Canvas));
+    color: var(--ds-chart-ink, var(--foreground, CanvasText));
+    border-color: var(--ds-chart-tooltip-border, var(--border, #d5d5d5));
+    border-radius: var(--ds-chart-tooltip-radius, .5rem);
+    box-shadow: var(--ds-chart-tooltip-shadow, 0 8px 20px rgb(0 0 0 / .12));
+  }
+  :where([data-theme], :root:has([data-recipe="daisyui"])) .ds-chart {
+    --ds-chart-ink: var(--color-base-content);
+    --ds-chart-muted: var(--color-base-content);
+    --ds-chart-grid: var(--color-base-300);
+    --ds-chart-tooltip-bg: var(--color-base-100);
+    --ds-chart-tooltip-border: var(--color-base-300);
+    --ds-chart-tooltip-radius: var(--radius-box, .5rem);
+    --ds-chart-tooltip-shadow: 0 4px 12px rgb(0 0 0 / calc(.15 * var(--depth, 1)));
+  }
+}
