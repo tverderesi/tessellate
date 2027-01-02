@@ -1,6 +1,6 @@
 {
   "name": "@tverderesi/tessellate",
-  "version": "0.30.0",
+  "version": "0.31.0",
   "description": "Composable React components with independent theme recipes.",
   "type": "module",
   "sideEffects": [
@@ -559,6 +559,10 @@
       "types": "./dist/shadcn/tooltip.d.ts",
       "import": "./dist/shadcn/tooltip.js"
     },
+    "./shadcn/trace": {
+      "types": "./dist/shadcn/trace.d.ts",
+      "import": "./dist/shadcn/trace.js"
+    },
     "./shadcn/typography": {
       "types": "./dist/shadcn/typography.d.ts",
       "import": "./dist/shadcn/typography.js"
@@ -605,7 +609,12 @@
     "./styles/virtualized-table.css": "./styles/virtualized-table.css",
     "./styles/message-scroller.css": "./styles/message-scroller.css",
     "./styles/questionnaire.css": "./styles/questionnaire.css",
-    "./styles/sidebar.css": "./styles/sidebar.css"
+    "./styles/sidebar.css": "./styles/sidebar.css",
+    "./trace": {
+      "types": "./dist/shadcn/trace.d.ts",
+      "import": "./dist/shadcn/trace.js"
+    },
+    "./styles/trace.css": "./styles/trace.css"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

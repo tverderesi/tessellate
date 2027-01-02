@@ -1,3 +1,4 @@
+import { traceExample } from "./trace-example.mjs";
 import { sidebarExample } from "./sidebar-example.mjs";
 import { questionnaireExample } from "./questionnaire-example.mjs";
 import { messageScrollerExample } from "./message-scroller-example.mjs";
@@ -1572,6 +1573,25 @@ export const shadcnComponents = {
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/tooltip"
+  },
+  "shadcn/trace": {
+    name: "shadcn/trace",
+    summary: "Compact observable activity and status rows with optional collapsible details.",
+    importPath: "@tverderesi/tessellate/trace",
+    cssPath: "@tverderesi/tessellate/styles/trace.css",
+    props: [
+      {name: "TraceLine.status", type: "running | error | pending", default: null},
+      {name: "TraceCollapsible.open / defaultOpen", type: "boolean", default: false},
+      {name: "TraceCollapsible.onOpenChange", type: "(open: boolean) => void", default: null},
+      {name: "TraceLog.entries", type: "readonly TraceEntry[]", default: null},
+      {name: "TraceLog.label", type: "string", default: null},
+      {name: "TraceLog.statusLabels / emptyText", type: "Localized status labels / ReactNode", default: null}
+    ],
+    example: traceExample,
+    accessibility: "Use visible status labels, not color alone. Native disclosure triggers and accessible names; keep interactive details outside triggers and honor reduced motion.",
+    styles: {shadcn: "Compact Base Nova-inspired rows and nested details.", daisyui: "Active surface, text and radius tokens.", custom: "Local --ds-trace-* variables."},
+    styleRule: "Import trace.css. Caller supplies authorized observable events; no inference, tool execution, transport or persistence.",
+    upstream: "https://ui.shadcn.com/docs/components/trace"
   },
   "shadcn/typography": {
     "name": "shadcn/typography",
