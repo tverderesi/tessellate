@@ -64,3 +64,7 @@ swipe and the complete limit behavior are not yet verified by Tessellate.
 Chart composes Recharts 3 with scoped series configuration, tooltips and
 legends. The interactive bar example follows the pinned shadcn demo. See the
 [Chart contract](./chart.md); apps own data and chart selection.
+
+Code Block composes native pre/code and Tessellate Button with exact clipboard
+copy, controlled wrapping, line numbers, markers and optional separate Shiki
+syntax highlighting. See the [Code Block contract](./code-block.md).
