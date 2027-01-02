@@ -37,6 +37,7 @@ export const componentGuidance = {
   "shadcn/calendar": ["Control the selected date when it belongs to the app, and pass unavailable dates through disabled matchers.", "Do not emulate unavailable dates with styling or replace DayPicker’s keyboard navigation."],
   "shadcn/card": ["Use clear heading hierarchy and one obvious primary action when appropriate.", "Do not nest interactive controls inside a card-wide link."],
   "shadcn/carousel": ["Label previous and next controls and let users browse at their own pace.", "Do not autoplay critical instructions or make them reachable only by dragging."],
+  "shadcn/chart": ["Provide readable labels, an equivalent data table and an accessible chart title.", "Do not rely on series colors alone or make precise values obtainable only by pointer hover."],
   "shadcn/checkbox": ["Show the mixed state when a parent represents a partially selected set.", "Do not use a mixed state to mean loading or unavailable."],
   "shadcn/collapsible": ["Name the content the trigger expands and keep the target near the trigger.", "Do not use it to divide mutually exclusive views."],
   "shadcn/combobox": ["Give each option a stable, unique value, use a meaningful text label, and use a controlled value when external state owns the selection.", "Do not use placeholders as names, turn unavailable options into selectable ones, or treat unmatched typed text as a committed value."],
