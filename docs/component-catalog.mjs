@@ -1,3 +1,4 @@
+import { virtualScrollExample } from './virtualized-scroll-area-example.mjs';
 import { diagramExample } from './diagram-canvas-example.mjs';
 import { shadcnComponents } from "./shadcn-component-catalog.mjs";
 
@@ -12,6 +13,31 @@ const shared = {
 
 export const components = {
   ...shadcnComponents,
+  'virtualized-scroll-area': {
+    name: 'virtualized-scroll-area',
+    summary: 'Data-driven, measured virtual list on the Radix ScrollArea viewport.',
+    importPath: '@tverderesi/tessellate/virtualized-scroll-area',
+    cssPath: '@tverderesi/tessellate/styles/virtualized-scroll-area.css',
+    props: [
+      { name: 'items', type: 'readonly T[]', default: null },
+      { name: 'getItemKey', type: '(item: T, index: number) => string | number', default: null },
+      { name: 'renderItem', type: '(item: T, index: number) => ReactNode', default: null },
+      { name: 'height', type: 'number | string', default: 320 },
+      { name: 'estimateSize', type: 'number | ((item: T, index: number) => number)', default: 40 },
+      { name: 'overscan', type: 'number', default: 5 },
+      { name: 'virtualize', type: 'boolean', default: true },
+      { name: 'ref', type: 'VirtualizedScrollAreaHandle', default: null },
+    ],
+    example: virtualScrollExample,
+    accessibility: 'Name the focusable scroll region, use stable item identifiers, and offer a filtered or paginated nonvirtual view when the user needs all rows available to sequential navigation. The controlled virtualize=false mode renders all items.',
+    styles: {
+      shadcn: 'Uses ScrollArea geometry and semantic scroll thumb tokens.',
+      daisyui: 'Retains native windowing behavior and active theme palette.',
+      custom: 'The app owns item layout and viewport dimensions.',
+    },
+    styleRule: 'Import virtualized-scroll-area.css; use app-owned styles for the items. No new focus or scroll algorithm.',
+    upstream: 'https://tanstack.com/virtual/latest/docs/framework/react/react-virtual',
+  },
   'markdown-content': {
     "name": "markdown-content",
     "summary": "Render Markdown and GFM as semantic, theme-aware content with safe URL handling and no automatic image loads by default.",

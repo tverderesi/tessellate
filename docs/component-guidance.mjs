@@ -69,6 +69,7 @@ export const componentGuidance = {
   "shadcn/progress": ["Provide a meaningful accessible name and an accurate value when known.", "Do not use progress for a static score or rating."],
   "shadcn/radio-group": ["Use for one choice from a short set and provide a group label.", "Do not use radios when more than one option can remain selected."],
   "shadcn/resizable": ["Set practical panel bounds and test both pointer and keyboard resizing.", "Do not rely on an invisible drag affordance as the only way to adjust the layout."],
+  "virtualized-scroll-area": ["Use stable identifiers and a constrained viewport; offer nonvirtual navigation when necessary.", "Do not assume unmounted list items are reachable through browser Find or assistive technology."],
   "shadcn/scroll-area": ["Preserve a useful native scrolling fallback and show that more content exists.", "Do not nest scroll regions unnecessarily or swallow page scrolling at their edges."],
   "shadcn/select": ["Use a stable value for each item and a visible label for the overall field.", "Do not use selection widgets for destructive actions."],
   "shadcn/separator": ["Use to divide distinct groups, with decorative mode for visual-only rules.", "Do not present every styling border as a semantic separator."],
