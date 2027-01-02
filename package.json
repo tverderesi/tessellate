@@ -1,6 +1,6 @@
 {
   "name": "@tverderesi/tessellate",
-  "version": "0.29.0",
+  "version": "0.30.0",
   "description": "Composable React components with independent theme recipes.",
   "type": "module",
   "sideEffects": [
@@ -271,6 +271,10 @@
       "types": "./dist/shadcn/sheet.d.ts",
       "import": "./dist/shadcn/sheet.js"
     },
+    "./sidebar": {
+      "types": "./dist/shadcn/sidebar.d.ts",
+      "import": "./dist/shadcn/sidebar.js"
+    },
     "./skeleton": {
       "types": "./dist/shadcn/skeleton.d.ts",
       "import": "./dist/shadcn/skeleton.js"
@@ -503,6 +507,10 @@
       "types": "./dist/shadcn/sheet.d.ts",
       "import": "./dist/shadcn/sheet.js"
     },
+    "./shadcn/sidebar": {
+      "types": "./dist/shadcn/sidebar.d.ts",
+      "import": "./dist/shadcn/sidebar.js"
+    },
     "./shadcn/skeleton": {
       "types": "./dist/shadcn/skeleton.d.ts",
       "import": "./dist/shadcn/skeleton.js"
@@ -596,7 +604,8 @@
     },
     "./styles/virtualized-table.css": "./styles/virtualized-table.css",
     "./styles/message-scroller.css": "./styles/message-scroller.css",
-    "./styles/questionnaire.css": "./styles/questionnaire.css"
+    "./styles/questionnaire.css": "./styles/questionnaire.css",
+    "./styles/sidebar.css": "./styles/sidebar.css"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

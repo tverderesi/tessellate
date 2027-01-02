@@ -478,9 +478,12 @@
     {
       "name": "sidebar",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/sidebar"
+      "upstream": "https://ui.shadcn.com/docs/components/sidebar",
+      "importPath": "@tverderesi/tessellate/sidebar",
+      "storybookId": "components-sidebar--default",
+      "notes": "Pinned MIT Base Nova compound; Radix Sheet/Tooltip; app-owned navigation and persistence."
     },
     {
       "name": "skeleton",

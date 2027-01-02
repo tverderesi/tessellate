@@ -1,3 +1,4 @@
+import { sidebarExample } from "./sidebar-example.mjs";
 import { questionnaireExample } from "./questionnaire-example.mjs";
 import { messageScrollerExample } from "./message-scroller-example.mjs";
 import { codeBlockExample } from "./code-block-example.mjs";
@@ -1281,6 +1282,26 @@ export const shadcnComponents = {
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/sheet"
+  },
+  "shadcn/sidebar": {
+    name: "shadcn/sidebar",
+    summary: "Responsive application navigation with controlled desktop collapse, icon mode, and accessible mobile sheet.",
+    importPath: "@tverderesi/tessellate/sidebar",
+    cssPath: "@tverderesi/tessellate/styles/sidebar.css",
+    props: [
+      {name: "SidebarProvider.open / defaultOpen", type: "boolean", default: true},
+      {name: "SidebarProvider.onOpenChange", type: "(open: boolean) => void", default: null},
+      {name: "Sidebar.side", type: "left | right", default: "left"},
+      {name: "Sidebar.variant", type: "sidebar | floating | inset", default: "sidebar"},
+      {name: "Sidebar.collapsible", type: "offcanvas | icon | none", default: "offcanvas"},
+      {name: "SidebarMenuButton.render", type: "ReactElement | render callback", default: null},
+      {name: "SidebarMenuButton.isActive / tooltip", type: "boolean / string or tooltip props", default: null}
+    ],
+    example: sidebarExample,
+    accessibility: "Use native labelled links, aria-current, and a visible external trigger. Icon collapse preserves names; mobile modal traps and restores focus; offcanvas is inert.",
+    styles: {shadcn: "Base Nova-inspired compound panel and variants.", daisyui: "Active surface, text and radius tokens.", custom: "Override local --ds-sidebar-* variables."},
+    styleRule: "Import sidebar.css; application owns routes, persistence and actions. Sticky desktop layout, no cookie writes.",
+    upstream: "https://ui.shadcn.com/docs/components/sidebar"
   },
   "shadcn/skeleton": {
     "name": "shadcn/skeleton",
