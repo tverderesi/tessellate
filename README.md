@@ -68,6 +68,12 @@ For original editorial artwork, see the [illustration art direction](docs/illust
   provides `list_components` and `get_component` for compatible clients. It has
   public documentation only, not app data or write tools.
 
+## Verification PStack
+
+- [Shared PStack guide](https://github.com/tverderesi/arch_docs/blob/main/verification-pstack.md) and [component recipe](docs/component-recipe.md): package behavior, variants, interactions and evidence.
+- [Storybook documentation PStack](docs/storybook-documentation-pstack.md): rendered reference, typography, example copy, navigation and browser checks.
+- [MCP documentation PStack](docs/mcp-documentation-pstack.md): canonical HTTP tools, schemas, exact responses, negative paths and deployment smoke.
+
 ## Develop locally
 
 ```sh

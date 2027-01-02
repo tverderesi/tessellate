@@ -59,6 +59,9 @@ test('official MCP client initializes over HTTP and reads only known component d
       stepper: 'stepper',
     };
     assert.deepEqual(listing.structuredContent.components.map(({ name }) => name), Object.keys(expectedPaths));
+    const expectedListing = { components: Object.values(componentDocumentation).map(({ name, summary, importPath }) => ({ name, summary, importPath })) };
+    assert.deepEqual(listing.structuredContent, expectedListing);
+    assert.deepEqual(JSON.parse(listing.content[0].text), expectedListing);
     for (const [name, path] of Object.entries(expectedPaths)) {
       const reply = await client.callTool({ name: 'get_component', arguments: { name } });
       assert.deepEqual(reply.structuredContent, componentDocumentation[name]);
@@ -73,6 +76,25 @@ test('official MCP client initializes over HTTP and reads only known component d
       const duplicate = await client.callTool({ name: 'get_component', arguments: { name } });
       assert.equal(duplicate.isError, true, name);
     }
+    // Every planned record and nested compatibility name is excluded as a top-level lookup.
+    const planned = JSON.parse(readFileSync(new URL('../docs/shadcn-coverage.json', import.meta.url))).items.filter(({status})=>status!=='available');
+    const nested = Object.values(componentDocumentation).flatMap(({patterns=[]})=>patterns.map(({name})=>name));
+    for (const name of [...planned.map(({name})=>'shadcn/'+name), ...nested]) {
+      const rejected=await client.callTool({name:'get_component',arguments:{name}});
+      assert.equal(rejected.isError,true,name);
+      assert.equal(rejected.structuredContent,undefined,name);
+    }
+    for (const args of [{name:'shadcn/alert',extra:true}, {}, {name:1}]) {
+      const rejected=await client.callTool({name:'get_component',arguments:args});
+      assert.equal(rejected.isError,true);
+      assert.equal(rejected.structuredContent,undefined);
+    }
+    // An invented tool must not become executable surface.
+    const unknownTool=await client.callTool({name:'install_component',arguments:{name:'shadcn/alert'}});
+    assert.equal(unknownTool.isError,true);
+    assert.equal(unknownTool.structuredContent,undefined);
+    const invalidList=await client.callTool({name:'list_components',arguments:{extra:true}});
+    assert.equal(invalidList.isError,true);
     const invalid = await client.callTool({ name: 'get_component', arguments: { name: '../unknown' } });
     assert.equal(invalid.isError, true);
     assert.equal(invalid.structuredContent, undefined);
@@ -94,4 +116,32 @@ test('invalid origins, unsupported methods, and oversized or malformed requests 
   assert.equal((await handle(make('POST', {}, '{}'))).status, 415);
   assert.equal((await handle(make('POST', contentType, '{'))).status, 400);
   assert.equal((await handle(make('POST', contentType, 'x'.repeat(16 * 1024 + 1)))).status, 413);
+});
+
+test('HTTP MCP boundary counts actual bytes, accepts same origin, and returns no-store',async()=>{
+  const url='https://shared-ds.example/api/mcp';
+  const headers={'Content-Type':'application/json; charset=utf-8','Accept':'application/json, text/event-stream'};
+  const handle=(body,extra={})=>endpoint.fetch(new Request(url,{method:'POST',headers:{...headers,...extra},body}));
+  const init=JSON.stringify({jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'boundary-test',version:'1'}}});
+  for(const extra of [{},{Origin:new URL(url).origin}]){
+    const response=await handle(init,extra);
+    assert.equal(response.status,200);
+    assert.equal(response.headers.get('Cache-Control'),'no-store');
+    const parsed=await response.json();
+    assert.equal(parsed.result.serverInfo.name,'shared-design-system-docs');
+  }
+  const errors=[
+    [init,{'Content-Length':String(16*1024+1)},413],
+    [JSON.stringify({value:'é'.repeat(8200)}),{},413],
+    [new Uint8Array([0xff]),{},400],
+  ];
+  for(const [body,extra,status] of errors){
+    const response=await handle(body,extra);
+    assert.equal(response.status,status);
+    assert.equal(response.headers.get('Cache-Control'),'no-store');
+    const error=await response.json();
+    assert.equal(error.jsonrpc,'2.0');
+    assert.ok(error.error);
+    assert.equal(error.result,undefined);
+  }
 });

@@ -38,4 +38,7 @@
 
 5. **Document once.** Use the same runnable example and short do/don't guidance
    in Storybook and MCP. Keep distinct Tessellate patterns below the main
-   example, and separately track catalog availability and visual parity.
+   example, and separately track catalog availability and visual parity. Follow the
+   [Storybook documentation PStack](./storybook-documentation-pstack.md) and
+   [MCP documentation PStack](./mcp-documentation-pstack.md) when changing either
+   surface or their shared records.

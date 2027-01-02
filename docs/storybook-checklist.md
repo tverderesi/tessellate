@@ -1,4 +1,8 @@
-# Storybook verification checklist
+# Storybook verification checklist (historical sweep)
+
+For current verification requirements and coverage, see the
+[Storybook documentation PStack](./storybook-documentation-pstack.md). The counts
+below describe the original sweep, not current availability.
 
 Run the checks against the production site build served at `/storybook/`, not only the Storybook development server.
 

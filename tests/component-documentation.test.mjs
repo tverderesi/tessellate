@@ -74,9 +74,10 @@ test('visible component labels, routes and anchors are neutral without changing 
   }
 });
 
-test('canonical examples compile against the exported package types', () => {
-  const virtualExamples = [componentDocumentation['shadcn/scroll-area'].patterns[0], componentDocumentation['shadcn/table'].patterns[0]];
-  const fixtures = new Map([...Object.values(componentDocumentation), ...virtualExamples].map(({ name, example }) => [
+test('canonical and nested examples compile against the exported package types', () => {
+  const records = Object.values(componentDocumentation);
+  const patterns = records.flatMap(({ patterns = [] }) => patterns);
+  const fixtures = new Map([...records, ...patterns].map(({ name, example }) => [
     resolve('docs', '__reference-' + name.replace('/', '-') + '.tsx'), example,
   ]));
   const options = {
